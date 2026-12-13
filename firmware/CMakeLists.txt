@@ -24,6 +24,7 @@ add_executable(spectralyzer.elf
     src/misc/bands.c
     src/misc/spectrum.c
     src/misc/button.c
+    src/drivers/uart.c
 )
 
 target_include_directories(spectralyzer.elf PRIVATE cmsis src)
@@ -40,11 +41,11 @@ target_compile_options(spectralyzer.elf PRIVATE
 # =========================== LINKER======================================
 # Hand the linker OUR linker script, and re-link if the script changes.
 target_link_options(spectralyzer.elf PRIVATE
-    -T${CMAKE_SOURCE_DIR}/ld/stm32f303_2.ld
+    -T${CMAKE_SOURCE_DIR}/ld/stm32linker.ld
     -Wl,-Map=${CMAKE_BINARY_DIR}/spectralyzer.map   # full address map, worth reading once
 )
 set_target_properties(spectralyzer.elf PROPERTIES
-    LINK_DEPENDS ${CMAKE_SOURCE_DIR}/ld/stm32f303_2.ld)
+    LINK_DEPENDS ${CMAKE_SOURCE_DIR}/ld/stm32linker.ld)
 # ========================================================================
 # Post-build: raw binary image + the flash/RAM fuel gauge.
 add_custom_command(TARGET spectralyzer.elf POST_BUILD
