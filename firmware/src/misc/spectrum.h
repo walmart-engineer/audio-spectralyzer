@@ -39,6 +39,10 @@ extern const uint8_t font5x7[10][5];
 /* Draw the static axes and labels (call once after init) */
 void Spectrum_DrawAxes(void);
 
+/* Clear the plot, redraw the axes and forget the old bar heights.
+   Call from the main loop only, never from an interrupt.                 */
+void Spectrum_Reset(void);
+
 /* Differential update: only repaints pixels that changed since last call.
    magnitudes[24] = 0..255 per bar.                                       */
 void Spectrum_Update(const uint8_t *magnitudes);

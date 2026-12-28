@@ -145,6 +145,25 @@ void Spectrum_DrawAxes(void)
 /* Cached pixel heights from the previous frame (0 = bar empty) */
 static uint16_t prev_heights[SPECTRUM_BARS];
 
+/* Spectrum_Reset - start again with an empty plot.
+ *
+ * Spectrum_Update() draws only the difference between the new bar heights
+ * and prev_heights[], so prev_heights[] must always match what is really on
+ * the screen. This function sets both to "empty" together: it forgets the
+ * old bar heights, then clears the screen and redraws the axes.
+ *
+ * Use it after the display was re-initialised, or after something else
+ * (such as the countdown text) was drawn over the plot.
+ * Call it only from the main loop, never from an interrupt.              */
+void Spectrum_Reset(void)
+{
+    for (uint8_t i = 0; i < SPECTRUM_BARS; ++i) {
+        prev_heights[i] = 0;        /* every bar now counts as empty */
+    }
+
+    Spectrum_DrawAxes();            /* clears the screen, draws the axes */
+}
+
 void Spectrum_Update(const uint8_t *magnitudes)
 {
     for (uint8_t i = 0; i < SPECTRUM_BARS; ++i) {
