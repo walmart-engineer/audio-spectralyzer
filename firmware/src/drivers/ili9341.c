@@ -235,8 +235,10 @@ void ILI9341_Init(void)
     ILI_Deselect();
 
     /* Set dimensions to portrait default */
-    ili_width  = ILI9341_WIDTH;    /* 240 */
-    ili_height = ILI9341_HEIGHT;   /* 320 */
+    // ili_width  = ILI9341_WIDTH;    /* old: this is 320, not 240 */
+    // ili_height = ILI9341_HEIGHT;   /* old: this is 240, not 320 */
+    ili_width  = ILI9341_HEIGHT;   /* 240 */
+    ili_height = ILI9341_WIDTH;    /* 320 */
 }
 
 /* ==== rotation ========================================================= */
@@ -250,29 +252,39 @@ void ILI9341_SetRotation(uint8_t r)
     ILI_Select();
     ILI_WriteCmd(ILI_CMD_MADCTL);
 
+    /* The size must match the MV bit (0x20), which swaps x and y:
+         MV on  -> landscape, 320 x 240
+         MV off -> portrait,  240 x 320                                     */
     switch (r & 0x03) {
     case 0: /* landscape */
-        madctl = 0x48;
+        // madctl = 0x48;   /* old: MV off, bars past x = 239 were lost */
+        madctl = 0x28;      /* MV + BGR */
         ili_width  = ILI9341_WIDTH;
         ili_height = ILI9341_HEIGHT;
         break;
     case 1: /* portrait */
-        madctl = 0x28;
+        // madctl = 0x28;   /* old */
+        madctl = 0x48;      /* MX + BGR */
         ili_width  = ILI9341_HEIGHT;
         ili_height = ILI9341_WIDTH;
         break;
-    case 2: /* portrait inverted */
-        madctl = 0x88;
+    // case 2: /* portrait inverted */   (old comment)
+    case 2: /* landscape inverted */
+        // madctl = 0x88;   /* old */
+        madctl = 0xE8;      /* MY + MX + MV + BGR */
         ili_width  = ILI9341_WIDTH;
         ili_height = ILI9341_HEIGHT;
         break;
-    case 3: /* landscape inverted */
-        madctl = 0xE8;
+    // case 3: /* landscape inverted */   (old comment)
+    case 3: /* portrait inverted */
+        // madctl = 0xE8;   /* old */
+        madctl = 0x88;      /* MY + BGR */
         ili_width  = ILI9341_HEIGHT;
         ili_height = ILI9341_WIDTH;
         break;
     default:
-        madctl = 0x48;
+        // madctl = 0x48;   /* old */
+        madctl = 0x28;
         break;
     }
 
