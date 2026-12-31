@@ -40,7 +40,7 @@
 #define DB_MIN          (-60.0f)
 #define DB_MAX          (0.0f)
 #define DB_OFFSET       (0.0f)   /* calibrate: full-scale sine -> 0 dB     */
-#define BAR_MAX_PX      200u
-#define DECAY_PX_HOP    3.0f
+#define BAR_MAX_LEVEL   255u     /* full bar: level 0-255, not pixels   */
+#define DECAY_PX_HOP    3.8f     /* levels a bar falls per hop          */
 
 #endif

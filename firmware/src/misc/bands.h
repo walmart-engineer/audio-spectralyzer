@@ -12,7 +12,7 @@ void bands_init(void);
  * energy[] receives NBANDS values (linear power, not dB). */
 void bands_compute(const float *xr, const float *xi, float *energy);
  
-/* Convert band energies to bar heights in pixels, applying dB scaling,
+/* Convert band energies to bar levels (0..BAR_MAX_LEVEL), applying dB scaling,
  * clamping, and fast-attack / slow-decay ballistics.
  * bar[] persists between calls — it holds the decay state. */
 void bands_to_bars(const float *energy, float *bar);

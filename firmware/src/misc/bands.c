@@ -77,7 +77,7 @@ void bands_compute(const float *xr, const float *xi, float *energy)
  
 void bands_to_bars(const float *energy, float *bar)
 {
-    const float scale = (float)BAR_MAX_PX / (DB_MAX - DB_MIN);
+    const float scale = (float)BAR_MAX_LEVEL / (DB_MAX - DB_MIN);
  
     for (uint32_t b = 0u; b < NBANDS; b++) {
         /* +1e-20 keeps log10f finite during digital silence. */
@@ -85,7 +85,7 @@ void bands_to_bars(const float *energy, float *bar)
  
         float lvl = (db - DB_MIN) * scale;
         if (lvl < 0.0f)                    lvl = 0.0f;
-        if (lvl > (float)BAR_MAX_PX)       lvl = (float)BAR_MAX_PX;
+        if (lvl > (float)BAR_MAX_LEVEL)       lvl = (float)BAR_MAX_LEVEL;
  
         /* Fast attack, slow release.  Without this the bars flicker at the
          * hop rate and read as broken even when the numbers are correct. */

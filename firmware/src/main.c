@@ -38,8 +38,9 @@ int main(void)
     // dma_dac_init();
     // button_init();
 
-    // float energy[24];
-    // uint8_t magnitudes[24] = {0};
+    // float energy[NBANDS];
+    // float bars[NBANDS] = {0};                  /* bar levels 0-255, keeps the decay state */
+    // uint8_t magnitudes[SPECTRUM_BARS] = {0};   /* same levels as bytes, for the display */
     // uint8_t tmpx = 50;
 
     // button_wait_press();
@@ -65,7 +66,10 @@ int main(void)
     //         frame_prepare(fft_sample_ring, start_index, fft_frame_re, fft_frame_im);
     //         fft_radix2(fft_frame_re, fft_frame_im, FFT_FRAME_SIZE);
     //         bands_compute(fft_frame_re, fft_frame_im, energy);
-    //         bands_to_bars(energy, magnitudes);
+    //         bands_to_bars(energy, bars);
+    //         for (uint32_t i = 0; i < NBANDS; i++) {
+    //             magnitudes[i] = (uint8_t)bars[i];
+    //         }
     //         Spectrum_Update(magnitudes);
     //         delay_ms(10);
     //     }
